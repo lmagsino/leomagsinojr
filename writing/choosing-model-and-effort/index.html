@@ -8,21 +8,21 @@
 <meta name="author" content="Leodegario Magsino Jr.">
 <meta name="theme-color" content="#F6F1E7">
 
-<!-- Same caveat as the home page: make og:image absolute once the domain is
-     attached, or LinkedIn will not resolve it. -->
+<!-- og:image is absolute because LinkedIn will not resolve a relative path.
+     Repoint it if a custom domain is attached. -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Leodegario Magsino Jr.">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Choosing the model, and how hard it thinks">
 <meta property="og:description" content="The model sets the price. The thinking is almost free. How I set model and effort for every seat on my agent line, and why the seats that judge never get cheaped out.">
-<meta property="og:image" content="/assets/previews/choosing-model-and-effort.jpg?v=34fec5e0">
+<meta property="og:image" content="https://leomagsinojr.vercel.app/assets/previews/choosing-model-and-effort.jpg?v=34fec5e0">
 <meta property="og:image:width" content="1232">
 <meta property="og:image:height" content="700">
 <meta property="og:image:alt" content="Choosing the model, and how hard it thinks — the model sets the price, the thinking is almost free, judgement gets the best of both. Seats from judgement to procedure: decide at max effort, build and review at high, orchestrate at medium, scripts with no model.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Choosing the model, and how hard it thinks">
 <meta name="twitter:description" content="The model sets the price. The thinking is almost free. Judgement gets the best of both.">
-<meta name="twitter:image" content="/assets/previews/choosing-model-and-effort.jpg?v=34fec5e0">
+<meta name="twitter:image" content="https://leomagsinojr.vercel.app/assets/previews/choosing-model-and-effort.jpg?v=34fec5e0">
 <link rel="icon" href="/assets/favicon.svg?v=2acbc91a" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -471,7 +471,8 @@
     <a class="brand" href="/">Leodegario Magsino Jr.</a>
     <nav aria-label="Primary">
       <a href="/#products" class="hide-sm">Work</a>
-      <a href="/#agentic">Agentic</a>
+      <a href="/#agentic" class="hide-sm">Agentic</a>
+      <a href="/writing">Writing</a>
       <a href="/resume">Resume</a>
     </nav>
   </div>
@@ -838,6 +839,7 @@ reviewer rounds (avg/max)  1.3 / 2
       <a href="https://github.com/lmagsino/ai-light-factory" target="_blank" rel="noopener">ai-light-factory ↗</a>
       <a href="https://github.com/lmagsino/three-pass-review" target="_blank" rel="noopener">three-pass-review ↗</a>
       <a href="/writing/how-i-build-software-now">How I build software now &rarr;</a>
+      <a href="/writing">More writing &rarr;</a>
     </div>
   </div>
 </section>

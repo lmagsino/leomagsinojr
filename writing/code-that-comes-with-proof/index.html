@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Code That Comes With Proof — Leodegario Magsino Jr.</title>
+<title>The Future of Agentic Coding Is Proof — Leodegario Magsino Jr.</title>
 <meta name="description" content="AI writes most code now, and nobody can read all of it. Rattle is a research language where code has to prove it does what it promised. Why that matters, in plain words. An essay by Leodegario Magsino Jr.">
 <meta name="author" content="Leodegario Magsino Jr.">
 <meta name="theme-color" content="#F6F1E7">
 
-<!-- Same caveat as the home page: make og:image absolute once the domain is
-     attached, or LinkedIn will not resolve it. -->
+<!-- og:image is absolute because LinkedIn will not resolve a relative path.
+     Repoint it if a custom domain is attached. -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Leodegario Magsino Jr.">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Code that comes with proof">
+<meta property="og:title" content="The future of agentic coding is proof">
 <meta property="og:description" content="Split a ₱100 bill three ways and a centavo disappears. Five careful tests won't notice. Rattle is a research language where code has to prove it keeps its promises, and why that matters when AI writes most code.">
-<meta property="og:image" content="/assets/previews/code-that-comes-with-proof.jpg?v=ef35c983">
+<meta property="og:image" content="https://leomagsinojr.vercel.app/assets/previews/code-that-comes-with-proof.jpg?v=8e35ee70">
 <meta property="og:image:width" content="1232">
 <meta property="og:image:height" content="700">
-<meta property="og:image:alt" content="Code that comes with proof — AI writes the code, the machine checks the proof, the promise stays human. A board of 1,100 bills: five tests pass, 517 bills are still split wrong.">
+<meta property="og:image:alt" content="The future of agentic coding is proof — AI writes the code, the machine checks the proof, the promise stays human. A board of 1,100 bills: five tests pass, 517 bills are still split wrong.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Code that comes with proof">
+<meta name="twitter:title" content="The future of agentic coding is proof">
 <meta name="twitter:description" content="AI writes the code. The machine checks the proof. The promise stays human.">
-<meta name="twitter:image" content="/assets/previews/code-that-comes-with-proof.jpg?v=ef35c983">
+<meta name="twitter:image" content="https://leomagsinojr.vercel.app/assets/previews/code-that-comes-with-proof.jpg?v=8e35ee70">
 <link rel="icon" href="/assets/favicon.svg?v=2acbc91a" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -421,6 +421,7 @@
     .for-grid{grid-template-columns:1fr;}
     .for, .for + .for{border-right:none; border-bottom:1px solid var(--line-strong); padding:var(--s4) 0;}
     .for:last-child{border-bottom:none;}
+    figure.board-plate svg{min-width:0;}
     footer{padding:var(--s16) 0 var(--s8);}
   }
 </style>
@@ -432,7 +433,8 @@
     <a class="brand" href="/">Leodegario Magsino Jr.</a>
     <nav aria-label="Primary">
       <a href="/#products" class="hide-sm">Work</a>
-      <a href="/#agentic">Agentic</a>
+      <a href="/#agentic" class="hide-sm">Agentic</a>
+      <a href="/writing">Writing</a>
       <a href="/resume">Resume</a>
     </nav>
   </div>
@@ -440,8 +442,8 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">The future of coding &middot; Essay</div>
-    <h1>Code that comes with <em>proof</em></h1>
+    <div class="eyebrow">Agentic engineering &middot; Essay</div>
+    <h1>The future of agentic coding is <em>proof</em></h1>
     <p class="hero-sub">
       Split a &#8369;100 bill three ways and a centavo disappears. Five careful tests won&rsquo;t notice, and AI now writes code faster than anyone can read it.
       <strong>This month Anthropic released Rattle, a research language where code has to prove it keeps its promises before it becomes a program.</strong>
@@ -701,6 +703,7 @@
       <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Rattle on GitHub ↗</a>
       <a href="/writing/how-i-build-software-now">How I build software now &rarr;</a>
       <a href="/projects/three-pass-review">Three-Pass Review &rarr;</a>
+      <a href="/writing">More writing &rarr;</a>
     </div>
   </div>
 </section>
@@ -721,50 +724,41 @@
 
 <script>
   /* The board. "The obvious split" is: divide, round each share to the centavo.
-     All sums are in whole centavos, so nothing here is a floating-point artefact. */
+     All sums are in whole centavos, so nothing here is a floating-point artefact.
+     Phones get the board turned on its side, with bills running down the page:
+     the wide layout shows only the first quarter of the bills there. */
   (function () {
     var svg = document.getElementById('board');
     if (!svg) return;
     var NS = 'http://www.w3.org/2000/svg';
-    var X0 = 78, Y0 = 8, STEP_X = 9, STEP_Y = 20, W = 8, H = 17;
     var MIN_N = 2, MAX_N = 12, MAX_P = 100;
     var TESTS = [[100, 2], [40, 4], [90, 3], [50, 5], [60, 6]];
+    var WIDE = {w: 996, h: 250, x0: 78, y0: 8, sx: 9, sy: 20, cw: 8, ch: 17, pad: 2.5};
+    var TALL = {w: 340, h: 736, x0: 40, y0: 30, sx: 27, sy: 7, cw: 24, ch: 5.6, pad: 2};
     var readout = document.getElementById('board-readout');
+    var narrow = window.matchMedia('(max-width:640px)');
+    var geo = WIDE, sel = null, current = [100, 3];
 
     function el(name, attrs, text) {
       var e = document.createElementNS(NS, name);
       for (var k in attrs) e.setAttribute(k, attrs[k]);
       if (text) e.textContent = text;
-      return e;
+      return svg.appendChild(e);
     }
-    function cx(p) { return X0 + (p - 1) * STEP_X; }
-    function cy(n) { return Y0 + (n - MIN_N) * STEP_Y; }
+    function label(x, y, anchor, text) { el('text', {x: x, y: y, 'text-anchor': anchor, 'class': 'dts'}, text); }
+    function cx(p, n) { return geo.x0 + (geo === WIDE ? p - 1 : n - MIN_N) * geo.sx; }
+    function cy(p, n) { return geo.y0 + (geo === WIDE ? n - MIN_N : p - 1) * geo.sy; }
+    function frame(p, n, cls) {
+      return el('rect', {x: cx(p, n) - geo.pad, y: cy(p, n) - geo.pad, width: geo.cw + 2 * geo.pad, height: geo.ch + 2 * geo.pad, 'class': cls});
+    }
     function share(p, n) { return Math.round(p * 100 / n); }
     function gap(p, n) { return share(p, n) * n - p * 100; }
     function peso(c) { return '\u20B1' + (c / 100).toFixed(2); }
 
-    var wrong = 0;
-    for (var n = MIN_N; n <= MAX_N; n++) {
-      svg.appendChild(el('text', {x: X0 - 8, y: cy(n) + 13, 'text-anchor': 'end', 'class': 'dts'}, n + ' people'));
-      for (var p = 1; p <= MAX_P; p++) {
-        var bad = gap(p, n) !== 0;
-        if (bad) wrong++;
-        svg.appendChild(el('rect', {x: cx(p), y: cy(n), width: W, height: H, 'class': bad ? 'cell bad' : 'cell', 'data-p': p, 'data-n': n}));
-      }
-    }
-    [1, 25, 50, 75, 100].forEach(function (p) {
-      svg.appendChild(el('text', {x: cx(p) + W / 2, y: cy(MAX_N) + H + 16, 'text-anchor': 'middle', 'class': 'dts'}, '\u20B1' + p));
-    });
-    TESTS.forEach(function (t) {
-      svg.appendChild(el('rect', {x: cx(t[0]) - 2.5, y: cy(t[1]) - 2.5, width: W + 5, height: H + 5, 'class': 'ring'}));
-    });
-    var sel = el('rect', {width: W + 5, height: H + 5, 'class': 'sel'});
-    svg.appendChild(sel);
-    document.getElementById('board-count').textContent = wrong;
-
     function show(p, n) {
-      sel.setAttribute('x', cx(p) - 2.5);
-      sel.setAttribute('y', cy(n) - 2.5);
+      current = [p, n];
+      sel.setAttribute('x', cx(p, n) - geo.pad);
+      sel.setAttribute('y', cy(p, n) - geo.pad);
       var g = gap(p, n);
       var line = '\u20B1' + p + ' split ' + n + ' ways is ' + peso(share(p, n)) + ' each. ';
       if (g === 0) line += 'It adds up.';
@@ -772,6 +766,31 @@
       else line += 'That adds up to ' + peso(p * 100 + g) + ', so ' + peso(g) + ' has appeared from nowhere.';
       readout.textContent = line;
     }
+
+    function draw() {
+      geo = narrow.matches ? TALL : WIDE;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.setAttribute('viewBox', '0 0 ' + geo.w + ' ' + geo.h);
+      var wrong = 0;
+      for (var n = MIN_N; n <= MAX_N; n++) {
+        if (geo === WIDE) label(geo.x0 - 8, cy(1, n) + 13, 'end', n + ' people');
+        else label(cx(1, n) + geo.cw / 2, geo.y0 - 10, 'middle', n);
+        for (var p = 1; p <= MAX_P; p++) {
+          var bad = gap(p, n) !== 0;
+          if (bad) wrong++;
+          el('rect', {x: cx(p, n), y: cy(p, n), width: geo.cw, height: geo.ch, 'class': bad ? 'cell bad' : 'cell', 'data-p': p, 'data-n': n});
+        }
+      }
+      [1, 25, 50, 75, 100].forEach(function (p) {
+        if (geo === WIDE) label(cx(p, MIN_N) + geo.cw / 2, cy(p, MAX_N) + geo.ch + 16, 'middle', '\u20B1' + p);
+        else label(geo.x0 - 6, cy(p, MIN_N) + 7, 'end', '\u20B1' + p);
+      });
+      TESTS.forEach(function (t) { frame(t[0], t[1], 'ring'); });
+      sel = frame(current[0], current[1], 'sel');
+      document.getElementById('board-count').textContent = wrong;
+      show(current[0], current[1]);
+    }
+
     function pick(e) {
       var t = e.target;
       if (t.getAttribute && t.getAttribute('data-p')) show(+t.getAttribute('data-p'), +t.getAttribute('data-n'));
@@ -781,9 +800,12 @@
     document.getElementById('board-try').addEventListener('click', function () {
       show(1 + Math.floor(Math.random() * MAX_P), MIN_N + Math.floor(Math.random() * (MAX_N - MIN_N + 1)));
     });
-    show(100, 3);
+    if (narrow.addEventListener) narrow.addEventListener('change', draw);
+    else if (narrow.addListener) narrow.addListener(draw);
+    draw();
   })();
 </script>
+
 
 </body>
 </html>
