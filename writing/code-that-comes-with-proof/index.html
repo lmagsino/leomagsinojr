@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code That Comes With Proof — Leodegario Magsino Jr.</title>
+<meta name="description" content="AI writes most code now, and nobody can read all of it. Rattle is a research language where code has to prove it does what it promised. Why that matters, in plain words. An essay by Leodegario Magsino Jr.">
+<meta name="author" content="Leodegario Magsino Jr.">
+<meta name="theme-color" content="#F6F1E7">
+
+<!-- Same caveat as the home page: make og:image absolute once the domain is
+     attached, or LinkedIn will not resolve it. -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Leodegario Magsino Jr.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Code that comes with proof">
+<meta property="og:description" content="Split a ₱100 bill three ways and a centavo disappears. Five careful tests won't notice. Rattle is a research language where code has to prove it keeps its promises, and why that matters when AI writes most code.">
+<meta property="og:image" content="/assets/previews/code-that-comes-with-proof.jpg?v=ef35c983">
+<meta property="og:image:width" content="1232">
+<meta property="og:image:height" content="700">
+<meta property="og:image:alt" content="Code that comes with proof — AI writes the code, the machine checks the proof, the promise stays human. A board of 1,100 bills: five tests pass, 517 bills are still split wrong.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Code that comes with proof">
+<meta name="twitter:description" content="AI writes the code. The machine checks the proof. The promise stays human.">
+<meta name="twitter:image" content="/assets/previews/code-that-comes-with-proof.jpg?v=ef35c983">
+<link rel="icon" href="/assets/favicon.svg?v=2acbc91a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens and shared components mirror index.html; keep the two in step. */
+  :root{
+    color-scheme:light;
+    --paper:#F6F1E7;
+    --parchment:#EADFCB;
+    --raised:#FBF8F1;
+    --paper-raised:var(--raised);
+    --ink:#1F1A14;
+    --ink-dim:#6A6052;
+    --accent:#C2541F;
+    --accent-deep:#9A3F13;
+    --accent-soft:#DFA07C;
+    --warn:#4A2A52;
+    --line:#D9CDB6;
+    --line-strong:#C7B899;
+
+    --display:'Fraunces', Georgia, serif;
+    --body:'Source Serif 4', Georgia, serif;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px;
+    --s12:48px; --s16:64px; --s24:96px; --s32:128px;
+
+    --max:1120px;
+    --measure:680px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important; animation:none !important;}
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    font-variation-settings:'opsz' 17;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent); color:var(--paper);}
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--s6);}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex; align-items:center; gap:var(--s3);
+  }
+  .eyebrow::before{content:''; width:28px; height:2px; background:var(--accent);}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{border-bottom:1px solid var(--line-strong);}
+  .masthead .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:var(--s4); min-height:60px;
+  }
+  .masthead .brand{
+    font-family:var(--display);
+    font-variation-settings:'opsz' 14, 'SOFT' 50, 'WONK' 1;
+    font-weight:600;
+    font-size:18px;
+    text-decoration:none;
+    letter-spacing:-0.01em;
+  }
+  .masthead nav{display:flex; gap:var(--s2);}
+  .masthead nav a{
+    font-family:var(--mono);
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    text-decoration:none; color:var(--ink-dim);
+    padding:var(--s3) var(--s3); min-height:44px; display:inline-flex; align-items:center;
+    border-bottom:2px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .masthead nav a:hover{color:var(--accent); border-color:var(--accent);}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:var(--s24) 0 var(--s16); border-bottom:1px solid var(--line-strong);}
+  .hero .eyebrow{margin-bottom:var(--s8);}
+  h1{
+    font-family:var(--display);
+    font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    font-weight:400;
+    font-style:italic;
+    font-size:clamp(46px, 7.6vw, 100px);
+    line-height:0.98;
+    letter-spacing:-0.03em;
+    text-wrap:balance;
+    max-width:14ch;
+  }
+  h1 em{
+    font-style:normal;
+    font-variation-settings:'opsz' 144, 'SOFT' 0, 'WONK' 0;
+    font-weight:700;
+    color:var(--accent);
+  }
+  .hero-sub{
+    margin-top:var(--s8);
+    max-width:var(--measure);
+    text-wrap:pretty;
+    font-size:clamp(19px, 2vw, 22px);
+    font-variation-settings:'opsz' 22;
+    line-height:1.45;
+    color:var(--ink-dim);
+  }
+  .hero-sub strong{color:var(--ink); font-weight:600;}
+  .byline{
+    margin-top:var(--s6);
+    font-family:var(--mono);
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+
+  .stat-row{
+    margin-top:var(--s12);
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    border-top:2px solid var(--ink);
+  }
+  .stat{padding:var(--s6) 0; border-right:1px solid var(--line-strong);}
+  .stat + .stat{padding-left:var(--s8);}
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:var(--display);
+    font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    font-weight:300;
+    font-size:clamp(52px, 6vw, 84px);
+    line-height:0.9;
+    letter-spacing:-0.04em;
+    color:var(--accent);
+  }
+  .stat .lbl{
+    margin-top:var(--s3);
+    padding-right:var(--s4);
+    font-family:var(--mono);
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+
+  .link-row{margin-top:var(--s12); display:flex; flex-wrap:wrap; gap:var(--s2);}
+  .link-row a{
+    font-family:var(--mono);
+    font-size:12px; letter-spacing:0.06em;
+    text-decoration:none;
+    padding:0 var(--s6);
+    min-height:48px; display:inline-flex; align-items:center;
+    border:1px solid var(--ink);
+    border-radius:999px;
+    color:var(--ink);
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .link-row a:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- ARTICLE ---------- */
+  article section{padding:var(--s16) 0; border-bottom:1px solid var(--line);}
+  article h2{
+    font-family:var(--display);
+    font-variation-settings:'opsz' 72, 'SOFT' 30, 'WONK' 1;
+    font-weight:500;
+    font-size:clamp(30px, 3.6vw, 44px);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    text-wrap:balance;
+    margin-top:var(--s4);
+    margin-bottom:var(--s6);
+    max-width:var(--measure);
+  }
+  .prose{max-width:var(--measure);}
+  .prose p, .prose li{
+    font-size:18px;
+    font-variation-settings:'opsz' 18;
+    line-height:1.65;
+  }
+  .prose p + p{margin-top:var(--s4);}
+  .prose strong{font-weight:600;}
+  .prose em{font-style:italic;}
+  .prose a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px;}
+  .prose a:hover{color:var(--ink);}
+  .prose blockquote{
+    margin:var(--s8) 0;
+    padding-left:var(--s6);
+    border-left:3px solid var(--accent);
+    font-family:var(--display);
+    font-variation-settings:'opsz' 72, 'SOFT' 100, 'WONK' 1;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(24px, 2.6vw, 30px);
+    line-height:1.3;
+    letter-spacing:-0.015em;
+  }
+  .prose blockquote cite{
+    display:block;
+    margin-top:var(--s3);
+    font-family:var(--mono);
+    font-style:normal;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+
+  ol.numbered{list-style:none; counter-reset:n; margin-top:var(--s4);}
+  ol.numbered li{
+    counter-increment:n;
+    position:relative;
+    padding:var(--s4) 0 var(--s4) var(--s12);
+    border-top:1px solid var(--line);
+  }
+  ol.numbered li:last-child{border-bottom:1px solid var(--line);}
+  ol.numbered li::before{
+    content:counter(n);
+    position:absolute; left:0; top:var(--s3);
+    font-family:var(--display);
+    font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    font-style:italic; font-weight:300;
+    font-size:30px; line-height:1;
+    color:var(--accent);
+  }
+
+  /* ---------- FIGURES ---------- */
+  figure.plate{
+    margin-top:var(--s8);
+    margin-bottom:var(--s8);
+    background:var(--raised);
+    border:1px solid var(--line);
+    border-radius:4px;
+    box-shadow:0 1px 0 var(--line-strong), 0 14px 32px -24px rgba(31,26,20,.35);
+    padding:var(--s6);
+  }
+  figure.plate .scroll{overflow-x:auto;}
+  /* Below this width the labels collide, so a phone scrolls the diagram instead. */
+  figure.plate svg{display:block; width:100%; height:auto; min-width:560px; color:var(--ink);}
+  figure.plate figcaption{
+    margin-top:var(--s4);
+    font-family:var(--mono);
+    font-size:12px;
+    line-height:1.55;
+    color:var(--ink-dim);
+    max-width:var(--measure);
+  }
+
+  .db{fill:var(--paper-raised); stroke:currentColor; stroke-width:1.3;}
+  .dp{fill:var(--paper); stroke:currentColor; stroke-width:1.3;}
+  .dag{fill:var(--paper-raised); stroke:var(--ink-dim); stroke-width:1.3; stroke-dasharray:5 4;}
+  .dacs{fill:none; stroke:var(--accent); stroke-width:1.6;}
+  .dln{fill:none; stroke:currentColor; stroke-width:1.3;}
+  .dt{font-family:var(--body); font-size:13px; fill:currentColor;}
+  .dtb{font-family:var(--body); font-size:13.5px; font-weight:600; fill:currentColor;}
+  .dts{font-family:var(--body); font-size:12px; fill:var(--ink-dim);}
+  .dta{font-family:var(--body); font-size:13px; font-weight:600; fill:var(--accent);}
+  .dwarn{font-family:var(--body); font-size:13px; font-weight:600; fill:var(--warn);}
+  .dwarns{font-family:var(--body); font-size:12px; fill:var(--warn);}
+
+  /* ---------- THE BOARD: one square per bill, drawn by the script at the end ---------- */
+  figure.board-plate svg{min-width:720px;}
+  .cell{fill:var(--line); cursor:pointer;}
+  .cell.bad{fill:var(--accent);}
+  .ring{fill:none; stroke:var(--ink); stroke-width:1.8; pointer-events:none;}
+  .sel{fill:none; stroke:var(--warn); stroke-width:2.6; pointer-events:none;}
+  .board-key{
+    margin-top:var(--s4);
+    display:flex; flex-wrap:wrap; gap:var(--s2) var(--s6);
+    font-family:var(--mono); font-size:11px; letter-spacing:0.04em;
+    color:var(--ink-dim);
+  }
+  .board-key span{display:inline-flex; align-items:center; gap:var(--s2);}
+  .board-key .sw{width:12px; height:12px; display:block; flex:0 0 auto;}
+  .board-key .sw.ok{background:var(--line);}
+  .board-key .sw.bad{background:var(--accent);}
+  .board-key .sw.ring{border:2px solid var(--ink);}
+  .board-readout{
+    margin-top:var(--s6);
+    max-width:var(--measure);
+    min-height:3.2em;
+    font-size:18px;
+    font-variation-settings:'opsz' 18;
+    line-height:1.5;
+  }
+  .btn{
+    margin-top:var(--s3);
+    font-family:var(--mono);
+    font-size:12px; letter-spacing:0.06em;
+    padding:0 var(--s6);
+    min-height:44px;
+    border:1px solid var(--ink);
+    border-radius:999px;
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .2s, color .2s;
+  }
+  .btn:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- WHO IT IS FOR ---------- */
+  .for-grid{
+    margin-top:var(--s8);
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    border-top:2px solid var(--ink);
+  }
+  .for{padding:var(--s6) var(--s6) var(--s6) 0; border-right:1px solid var(--line-strong);}
+  .for + .for{padding-left:var(--s6);}
+  .for:last-child{border-right:none; padding-right:0;}
+  .for h3{
+    font-family:var(--display);
+    font-variation-settings:'opsz' 36, 'SOFT' 30, 'WONK' 1;
+    font-weight:500;
+    font-size:23px;
+    letter-spacing:-0.012em;
+    line-height:1.25;
+    margin-bottom:var(--s2);
+  }
+  .for p{font-size:17px; line-height:1.55;}
+
+  /* ---------- TABLES ---------- */
+  .table-wrap{margin-top:var(--s6); overflow-x:auto;}
+  table.spec{width:100%; border-collapse:collapse; min-width:600px;}
+  table.spec th{
+    text-align:left;
+    font-family:var(--mono);
+    font-size:10.5px;
+    font-weight:500;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    padding:0 var(--s4) var(--s3) 0;
+    border-bottom:2px solid var(--ink);
+  }
+  table.spec td{
+    padding:var(--s3) var(--s4) var(--s3) 0;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+    font-size:16px;
+    font-variation-settings:'opsz' 16;
+    line-height:1.5;
+  }
+  table.spec td:first-child{font-weight:600; white-space:nowrap;}
+  table.spec .dim{color:var(--ink-dim);}
+  table.spec .state{font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; white-space:nowrap;}
+  table.spec .state.ok{color:var(--accent);}
+  table.spec .state.soft{color:var(--warn);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--parchment); border-top:1px solid var(--line-strong); padding:var(--s24) 0 var(--s12);}
+  footer .close-line{
+    font-family:var(--display);
+    font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    font-style:italic; font-weight:400;
+    font-size:clamp(32px, 4.8vw, 58px);
+    line-height:1.04; letter-spacing:-0.03em;
+    max-width:20ch; text-wrap:balance;
+  }
+  footer .close-line em{font-style:normal; color:var(--accent); font-weight:700; font-variation-settings:'opsz' 144, 'SOFT' 0, 'WONK' 0;}
+  .contact-grid{margin-top:var(--s12); display:flex; flex-wrap:wrap; gap:var(--s2);}
+  .contact-grid a{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.04em;
+    text-decoration:none; color:var(--ink);
+    padding:0 var(--s4); min-height:44px; display:inline-flex; align-items:center;
+    border:1px solid var(--line-strong); border-radius:999px; background:var(--paper);
+    transition:border-color .2s, color .2s;
+  }
+  .contact-grid a:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    body{font-size:16px;}
+    .masthead .brand{font-size:16px; white-space:nowrap;}
+    .masthead nav a.hide-sm{display:none;}
+    .masthead nav a{padding:var(--s3) var(--s2);}
+    header.hero{padding:var(--s16) 0 var(--s12);}
+    h1{font-size:clamp(40px, 11.5vw, 56px); max-width:none;}
+    .stat-row{grid-template-columns:1fr;}
+    .stat{border-right:none; border-bottom:1px solid var(--line-strong); padding:var(--s4) 0;}
+    .stat + .stat{padding-left:0;}
+    .stat:last-child{border-bottom:none;}
+    .stat .num{font-size:56px;}
+    article section{padding:var(--s12) 0;}
+    .prose p, .prose li{font-size:17px;}
+    figure.plate{padding:var(--s3);}
+    /* Rows stack on phones, so the right-hand columns are not scrolled out of view. */
+    table.spec{min-width:0;}
+    table.spec thead{display:none;}
+    table.spec tr{display:block; padding:var(--s3) 0; border-bottom:1px solid var(--line);}
+    table.spec td{display:block; border:none; padding:var(--s1) 0;}
+    table.spec td:first-child{white-space:normal;}
+    ol.numbered li{padding-left:var(--s8);}
+    ol.numbered li::before{font-size:24px;}
+    .for-grid{grid-template-columns:1fr;}
+    .for, .for + .for{border-right:none; border-bottom:1px solid var(--line-strong); padding:var(--s4) 0;}
+    .for:last-child{border-bottom:none;}
+    footer{padding:var(--s16) 0 var(--s8);}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">Leodegario Magsino Jr.</a>
+    <nav aria-label="Primary">
+      <a href="/#products" class="hide-sm">Work</a>
+      <a href="/#agentic">Agentic</a>
+      <a href="/resume">Resume</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The future of coding &middot; Essay</div>
+    <h1>Code that comes with <em>proof</em></h1>
+    <p class="hero-sub">
+      Split a &#8369;100 bill three ways and a centavo disappears. Five careful tests won&rsquo;t notice, and AI now writes code faster than anyone can read it.
+      <strong>This month Anthropic released Rattle, a research language where code has to prove it keeps its promises before it becomes a program.</strong>
+      I read the docs end to end. Here&rsquo;s why I think it shows where coding goes next, whether or not you ever write a line yourself.
+    </p>
+    <p class="byline">Leodegario Magsino Jr. &middot; December 2026 &middot; Mandaluyong City, Philippines</p>
+
+    <!-- 517 and 1,100 come from the board's own arithmetic below; change one and the other must follow. -->
+    <div class="stat-row">
+      <div class="stat">
+        <div class="num">5</div>
+        <div class="lbl">Careful tests, all passing</div>
+      </div>
+      <div class="stat">
+        <div class="num">517</div>
+        <div class="lbl">Of 1,100 bills still split wrong</div>
+      </div>
+      <div class="stat">
+        <div class="num">1</div>
+        <div class="lbl">Promise that covers every bill</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<article>
+
+<section id="centavo">
+  <div class="wrap">
+    <div class="eyebrow">Start here</div>
+    <h2>Where did the centavo go?</h2>
+    <div class="prose">
+      <p>Three friends split a &#8369;100 bill. The app does the obvious thing: divide by three, round to the centavo. &#8369;33.33 each. Add the three shares back up and you get &#8369;99.99.</p>
+      <p><strong>One centavo has vanished.</strong> Nobody stole it. The code did exactly what it was told. I&rsquo;ve built payments and lending software, and this is the kind of bug that keeps you humble: tiny, silent, and repeated on every transaction you ever process.</p>
+      <p>Now the uncomfortable part. Suppose the developer was careful and wrote five sensible tests. Here they are, on a board of every bill from &#8369;1 to &#8369;100, split between 2 and 12 people.</p>
+    </div>
+
+    <figure class="plate board-plate">
+      <div class="scroll">
+        <svg id="board" viewBox="0 0 996 250" role="img" aria-label="A board of 1,100 squares, one for every bill from 1 to 100 pesos split between 2 and 12 people. Five ringed squares are the tests, and all five pass. 517 squares are orange: bills where the obvious split loses or invents money."></svg>
+      </div>
+      <div class="board-key">
+        <span><i class="sw ok"></i>adds up</span>
+        <span><i class="sw bad"></i>a centavo goes missing, or appears from nowhere</span>
+        <span><i class="sw ring"></i>what the five tests check</span>
+      </div>
+      <p class="board-readout" id="board-readout" aria-live="polite">&#8369;100 split 3 ways is &#8369;33.33 each. That adds up to &#8369;99.99, so &#8369;0.01 has gone missing.</p>
+      <button type="button" class="btn" id="board-try">Try another bill</button>
+      <figcaption>Each square is one bill. Ringed squares are the five tests, and all five pass. Orange squares are bills where the obvious split gets the total wrong: <span id="board-count">517</span> of 1,100. Point at any square, or press the button, to see the sum.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p><strong>Five tests, five passes, and the code is wrong for almost half the board.</strong> That isn&rsquo;t a careless developer. That is what testing is: you check the squares you thought of. And this board is only 1,100 bills. Real money comes in every size.</p>
+      <p>Hold on to that picture. It&rsquo;s the whole argument.</p>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="eyebrow">The problem</div>
+    <h2>We stopped being able to read it all</h2>
+    <div class="prose">
+      <p>Now hand that job to a machine that writes code all day. A few years ago the slow part of software was writing it. Not anymore. On <a href="/writing/how-i-build-software-now">my own setup</a>, agents write the code, other agents review it, and I spend my day deciding what should be built and checking what came back. The typing is basically free.</p>
+      <p>The checking is not. <strong>The bottleneck in software has moved from writing code to trusting it.</strong> Picture a builder who can put up a house overnight. Wonderful, until you remember someone still has to inspect it, and the inspector walks at human speed.</p>
+      <p>Today we handle that with tests and reviews. A test tries the code on a few examples. A review is a person reading it. Both work. Neither keeps up with a machine that writes thousands of lines before lunch.</p>
+    </div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="wrap">
+    <div class="eyebrow">The idea</div>
+    <h2>What if code had to show its work?</h2>
+    <div class="prose">
+      <p>On 17 December, Anthropic put a research language called <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Rattle</a> on GitHub. It looks like Rust, a language engineers already use for serious systems. The difference is one rule, and it&rsquo;s a big one.</p>
+      <p>In Rattle you write a <strong>promise</strong> next to each piece of code: what it needs, and what it guarantees in return. Then the computer demands a <strong>proof</strong>, a step-by-step piece of maths showing the code keeps that promise. <strong>If the proof doesn&rsquo;t hold, there is no program.</strong> No warning to ignore. Nothing to ship.</p>
+    </div>
+
+    <figure class="plate">
+      <div class="scroll">
+        <svg viewBox="0 0 680 190" role="img" aria-label="A promise is proved, and only then built into a program. If the proof fails, the build stops and there is no program.">
+          <defs>
+            <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <rect x="14" y="40" width="170" height="56" rx="4" class="dp"/>
+          <rect x="10" y="36" width="178" height="64" rx="6" class="dacs"/>
+          <text x="99" y="63" text-anchor="middle" class="dtb">The promise</text>
+          <text x="99" y="80" text-anchor="middle" class="dts">what the code must do</text>
+
+          <line x1="188" y1="68" x2="251" y2="68" class="dln" marker-end="url(#ar1)"/>
+          <text x="220" y="58" text-anchor="middle" class="dts">prove it</text>
+
+          <rect x="255" y="40" width="170" height="56" rx="4" class="db"/>
+          <text x="340" y="63" text-anchor="middle" class="dtb">The proof</text>
+          <text x="340" y="80" text-anchor="middle" class="dts">maths, checked by machine</text>
+
+          <line x1="425" y1="68" x2="496" y2="68" class="dln" marker-end="url(#ar1)"/>
+          <text x="461" y="58" text-anchor="middle" class="dts">build it</text>
+
+          <rect x="500" y="40" width="170" height="56" rx="4" class="dp"/>
+          <text x="585" y="63" text-anchor="middle" class="dtb">The program</text>
+          <text x="585" y="80" text-anchor="middle" class="dts">what actually runs</text>
+
+          <line x1="340" y1="96" x2="340" y2="128" class="dln" marker-end="url(#ar1)"/>
+          <text x="350" y="116" class="dwarns">proof fails</text>
+          <rect x="255" y="132" width="170" height="44" rx="4" class="db" stroke-dasharray="2 3" style="stroke:var(--warn)"/>
+          <text x="340" y="159" text-anchor="middle" class="dwarn">No program</text>
+        </svg>
+      </div>
+      <figcaption>How Rattle works, in one line. The outlined box is the only part a person has to read.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>Here&rsquo;s how that differs from testing. To test a bridge, you drive ten trucks across it. To prove a bridge, an engineer shows with maths that it holds every truck under the weight limit, including the ones nobody thought to send. <strong>Tests check the cases you imagined. A proof covers the ones you didn&rsquo;t.</strong></p>
+      <p>Rattle pushes that one step further. Normally a translator called a compiler turns code into the program your computer runs, and you just trust that it kept the meaning. Rattle&rsquo;s compiler has to prove that too. The maths follows the bridge off the blueprint and onto the river.</p>
+      <blockquote>
+        We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code.
+        <cite>From Rattle&rsquo;s README</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="eyebrow">Why it matters</div>
+    <h2>A reviewer you can&rsquo;t talk your way past</h2>
+    <div class="prose">
+      <p>I&rsquo;ve spent a lot of this year building <a href="/projects/three-pass-review">review systems for AI-written code</a>. They work, but every one of them runs on judgement, and judgement can be worn down. A proof can&rsquo;t. Three things in the docs got me excited.</p>
+      <ol class="numbered">
+        <li><strong>You review the promise, not the code.</strong> Rattle&rsquo;s docs say it is designed so you can trust a program without reading its proofs, &ldquo;even if their author is careless or looking for a shortcut.&rdquo; When the author is an AI, that sentence is the whole point. A long program can sit behind a short promise, and the short promise is what a human reads.</li>
+        <li><strong>The AI does the grind.</strong> Proofs are tedious, which is why almost nobody wrote them. Rattle ships with instruction files for AI agents, and the loop they describe is simple: write the code, run the checker, read what isn&rsquo;t proved yet, fix it, repeat. The docs tell the agent to &ldquo;expect twenty runs or more&rdquo;. They also tell it never to pass by quietly weakening the promise.</li>
+        <li><strong>Proved doesn&rsquo;t mean slow.</strong> One of the demos is a proved version of the library that unzips files. In Anthropic&rsquo;s own early benchmark it ran about 1.5 times as fast as the fastest unproved one. They call that number preliminary, and so will I. But the old trade of safe or fast looks less fixed than it did.</li>
+      </ol>
+    </div>
+
+    <figure class="plate">
+      <div class="scroll">
+        <svg viewBox="0 0 680 222" role="img" aria-label="I write and review the promise. An AI agent writes the code and the proof. The checker sends back whatever is not proved until everything passes, and only then is there a program.">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <rect x="14" y="24" width="186" height="52" rx="4" class="dp"/>
+          <rect x="10" y="20" width="194" height="60" rx="6" class="dacs"/>
+          <text x="107" y="46" text-anchor="middle" class="dtb">Me</text>
+          <text x="107" y="63" text-anchor="middle" class="dts">write and review the promise</text>
+
+          <line x1="107" y1="80" x2="107" y2="128" class="dln" marker-end="url(#ar2)"/>
+          <text x="117" y="108" class="dts">the promise</text>
+
+          <rect x="14" y="132" width="186" height="56" rx="4" class="dag"/>
+          <text x="107" y="155" text-anchor="middle" class="dt">AI agent</text>
+          <text x="107" y="172" text-anchor="middle" class="dts">writes code and proof</text>
+
+          <line x1="200" y1="150" x2="296" y2="150" class="dln" marker-end="url(#ar2)"/>
+          <text x="248" y="142" text-anchor="middle" class="dts">code + proof</text>
+
+          <rect x="300" y="132" width="170" height="56" rx="4" class="db"/>
+          <text x="385" y="155" text-anchor="middle" class="dtb">The checker</text>
+          <text x="385" y="172" text-anchor="middle" class="dts">pass or fail, no opinions</text>
+
+          <line x1="300" y1="172" x2="204" y2="172" class="dln" marker-end="url(#ar2)"/>
+          <text x="250" y="190" text-anchor="middle" class="dwarns">not proved yet</text>
+          <text x="250" y="208" text-anchor="middle" class="dts">expect twenty runs or more</text>
+
+          <line x1="470" y1="160" x2="536" y2="160" class="dln" marker-end="url(#ar2)"/>
+          <text x="503" y="150" text-anchor="middle" class="dta">pass</text>
+
+          <rect x="540" y="132" width="130" height="56" rx="4" class="dp"/>
+          <text x="605" y="155" text-anchor="middle" class="dtb">The program</text>
+          <text x="605" y="172" text-anchor="middle" class="dts">ready to run</text>
+        </svg>
+      </div>
+      <figcaption>Where the human sits. The outlined box is me; the dashed box is an agent. I decide what correct means, and the two machines argue about the rest.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>Now go back to the board. A promise that says <em>the shares always add up to the bill</em> is one sentence. It covers every square at once, and every bill too big to draw. Code that loses a centavo would fail the build, so there would be nothing to ship.</p>
+      <p>The bill-split example is mine, not from the docs, and I haven&rsquo;t run it in Rattle yet. More on that below.</p>
+    </div>
+  </div>
+</section>
+
+<section id="honest">
+  <div class="wrap">
+    <div class="eyebrow">The honest part</div>
+    <h2>What it can&rsquo;t do yet</h2>
+    <div class="prose">
+      <p>Now the cold water. The docs are blunt about this, so I will be too. Rattle is a research preview. Nobody maintains it, it has had no security audit, and its own README says not to use it for real products.</p>
+      <p>And &ldquo;proved&rdquo; has edges. Some parts are proved, some are simply trusted, and some are only tested.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>Part</th><th>Status</th><th>In plain words</th></tr></thead>
+        <tbody>
+          <tr><td>Your promises about the code</td><td><span class="state ok">Proved</span></td><td class="dim">The machine checked the maths</td></tr>
+          <tr><td>The compiler&rsquo;s main step</td><td><span class="state ok">Proved</span></td><td class="dim">It keeps the meaning of your code</td></tr>
+          <tr><td>The proof checker itself</td><td><span class="state soft">Trusted</span></td><td class="dim">It is new, and the docs say no person has read its core line by line</td></tr>
+          <tr><td>The compiler&rsquo;s first step</td><td><span class="state soft">Trusted</span></td><td class="dim">The docs admit it sometimes gets a program wrong without saying so</td></tr>
+          <tr><td>The model of the chip</td><td><span class="state soft">Tested</span></td><td class="dim">It behaves like a real chip in tests. Nobody has proved that it always does</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <p style="margin-top:var(--s8)">A few more limits worth knowing. A proof is only as good as the promise: write a weak promise and a wrong program passes happily. Rattle only builds programs for Linux on Intel and AMD chips. It says nothing about how fast your program runs. And when Anthropic set AI agents loose to find bugs in it, they found dozens. The docs&rsquo; own verdict: &ldquo;since every search has found something, you should expect more.&rdquo;</p>
+      <p>One more honest note. <strong>I haven&rsquo;t run Rattle yet. I&rsquo;ve only read it.</strong> Building it takes four to six hours on a Linux machine with 32 GB of memory, and my laptop is an Apple-chip Mac with half that. So this is a reading report, not a field report.</p>
+    </div>
+  </div>
+</section>
+
+<section id="changes">
+  <div class="wrap">
+    <div class="eyebrow">What changes</div>
+    <h2>The job moves from writing to deciding</h2>
+    <div class="prose">
+      <p>So why write about a language I can&rsquo;t even run on my own laptop? Because of where it points. When one machine writes the code and another checks the proof, what&rsquo;s left for the human is the part that was always hardest: saying exactly what <em>correct</em> means.</p>
+    </div>
+
+    <div class="for-grid">
+      <div class="for">
+        <h3>If you just use apps</h3>
+        <p>One day the app that moves your salary could carry a guarantee that a whole class of mistakes cannot happen, the way a bridge carries a load rating. That day isn&rsquo;t here. The work has started.</p>
+      </div>
+      <div class="for">
+        <h3>If you run a business</h3>
+        <p>You get a sharper question for anyone who sells you software. &ldquo;Did you test it?&rdquo; has an easy answer. &ldquo;What did you prove?&rdquo; does not.</p>
+      </div>
+      <div class="for">
+        <h3>If you write software</h3>
+        <p>Your value moves to the promise. Writing down exactly what correct means becomes the craft. The typing was never the hard part.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p style="margin-top:var(--s8)">And it gives everyone, technical or not, three good questions to ask about any software that claims to be verified:</p>
+      <ol class="numbered">
+        <li><strong>What is proved?</strong> The parts a machine checked with maths.</li>
+        <li><strong>What is trusted?</strong> The parts everyone assumes are right.</li>
+        <li><strong>What is only tested?</strong> The parts that worked every time someone tried.</li>
+      </ol>
+
+      <blockquote>Let the AI write the code. Let the machine check the proof. Keep the promise for yourself.</blockquote>
+
+      <p>Next, I want to run it for real on a proper Linux machine: a handful of small money functions, each with a promise, including that bill split. I&rsquo;ll write up what gets proved, and what doesn&rsquo;t.</p>
+    </div>
+
+    <div class="link-row">
+      <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Rattle on GitHub ↗</a>
+      <a href="/writing/how-i-build-software-now">How I build software now &rarr;</a>
+      <a href="/projects/three-pass-review">Three-Pass Review &rarr;</a>
+    </div>
+  </div>
+</section>
+
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="close-line">AI writes the code. The machine checks the proof. <em>The promise stays human.</em></div>
+    <div class="contact-grid">
+      <a href="/">&larr; Back to portfolio</a>
+      <a href="mailto:leo.magsino819@gmail.com">leo.magsino819@gmail.com</a>
+      <a href="https://www.linkedin.com/in/leomagsinojr/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/lmagsino" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* The board. "The obvious split" is: divide, round each share to the centavo.
+     All sums are in whole centavos, so nothing here is a floating-point artefact. */
+  (function () {
+    var svg = document.getElementById('board');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var X0 = 78, Y0 = 8, STEP_X = 9, STEP_Y = 20, W = 8, H = 17;
+    var MIN_N = 2, MAX_N = 12, MAX_P = 100;
+    var TESTS = [[100, 2], [40, 4], [90, 3], [50, 5], [60, 6]];
+    var readout = document.getElementById('board-readout');
+
+    function el(name, attrs, text) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (text) e.textContent = text;
+      return e;
+    }
+    function cx(p) { return X0 + (p - 1) * STEP_X; }
+    function cy(n) { return Y0 + (n - MIN_N) * STEP_Y; }
+    function share(p, n) { return Math.round(p * 100 / n); }
+    function gap(p, n) { return share(p, n) * n - p * 100; }
+    function peso(c) { return '\u20B1' + (c / 100).toFixed(2); }
+
+    var wrong = 0;
+    for (var n = MIN_N; n <= MAX_N; n++) {
+      svg.appendChild(el('text', {x: X0 - 8, y: cy(n) + 13, 'text-anchor': 'end', 'class': 'dts'}, n + ' people'));
+      for (var p = 1; p <= MAX_P; p++) {
+        var bad = gap(p, n) !== 0;
+        if (bad) wrong++;
+        svg.appendChild(el('rect', {x: cx(p), y: cy(n), width: W, height: H, 'class': bad ? 'cell bad' : 'cell', 'data-p': p, 'data-n': n}));
+      }
+    }
+    [1, 25, 50, 75, 100].forEach(function (p) {
+      svg.appendChild(el('text', {x: cx(p) + W / 2, y: cy(MAX_N) + H + 16, 'text-anchor': 'middle', 'class': 'dts'}, '\u20B1' + p));
+    });
+    TESTS.forEach(function (t) {
+      svg.appendChild(el('rect', {x: cx(t[0]) - 2.5, y: cy(t[1]) - 2.5, width: W + 5, height: H + 5, 'class': 'ring'}));
+    });
+    var sel = el('rect', {width: W + 5, height: H + 5, 'class': 'sel'});
+    svg.appendChild(sel);
+    document.getElementById('board-count').textContent = wrong;
+
+    function show(p, n) {
+      sel.setAttribute('x', cx(p) - 2.5);
+      sel.setAttribute('y', cy(n) - 2.5);
+      var g = gap(p, n);
+      var line = '\u20B1' + p + ' split ' + n + ' ways is ' + peso(share(p, n)) + ' each. ';
+      if (g === 0) line += 'It adds up.';
+      else if (g < 0) line += 'That adds up to ' + peso(p * 100 + g) + ', so ' + peso(-g) + ' has gone missing.';
+      else line += 'That adds up to ' + peso(p * 100 + g) + ', so ' + peso(g) + ' has appeared from nowhere.';
+      readout.textContent = line;
+    }
+    function pick(e) {
+      var t = e.target;
+      if (t.getAttribute && t.getAttribute('data-p')) show(+t.getAttribute('data-p'), +t.getAttribute('data-n'));
+    }
+    svg.addEventListener('mouseover', pick);
+    svg.addEventListener('click', pick);
+    document.getElementById('board-try').addEventListener('click', function () {
+      show(1 + Math.floor(Math.random() * MAX_P), MIN_N + Math.floor(Math.random() * (MAX_N - MIN_N + 1)));
+    });
+    show(100, 3);
+  })();
+</script>
+
+</body>
+</html>
