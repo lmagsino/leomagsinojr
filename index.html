@@ -350,34 +350,30 @@
   .feature .cta{margin-top:auto; padding-top:var(--s6); font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--plum-dim);}
   .feature:hover .cta{color:var(--accent);}
 
-  /* essays as a contents list */
-  .contents{border-top:1px solid rgba(241,232,218,.25);}
+  /* essays as a contents list: title only, so the list still reads at a glance as it grows */
+  .contents{list-style:none; border-top:1px solid rgba(241,232,218,.25);}
   .contents a{
     display:grid;
-    grid-template-columns:120px 1fr auto;
-    gap:var(--s6);
+    grid-template-columns:44px 1fr;
+    gap:var(--s4);
     align-items:baseline;
-    padding:var(--s6) 0;
+    padding:var(--s4) 0;
     border-bottom:1px solid rgba(241,232,218,.25);
     text-decoration:none; color:var(--plum-ink);
     transition:padding-left .25s;
   }
   .contents a:hover{padding-left:var(--s3);}
-  .contents .date{font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--plum-dim);}
   .contents .title{
     font-family:var(--display);
     font-variation-settings:'opsz' 72, 'SOFT' 30, 'WONK' 1;
-    font-weight:500; font-size:clamp(24px, 3vw, 34px); line-height:1.1; letter-spacing:-0.02em;
+    font-weight:500; font-size:clamp(20px, 2.3vw, 26px); line-height:1.2; letter-spacing:-0.015em;
   }
   .contents a:hover .title{color:var(--accent);}
-  .contents .dek{margin-top:var(--s2); max-width:60ch; font-size:16px; line-height:1.5; color:var(--plum-dim);}
-  .contents .read{font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--plum-dim); white-space:nowrap;}
   .contents .num{
     font-family:var(--display);
     font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 1;
     font-style:italic; font-weight:300;
-    font-size:36px; line-height:1; color:var(--accent);
-    margin-left:var(--s3);
+    font-size:24px; line-height:1; color:var(--accent);
   }
 
   /* ---------- STACK ---------- */
@@ -453,9 +449,7 @@
     .feature{grid-template-columns:1fr;}
     .feature .shot{min-height:0; aspect-ratio:1232/700; border-right:none; border-bottom:1px solid rgba(241,232,218,.16);}
     .feature .body{padding:var(--s6);}
-    .contents a{grid-template-columns:1fr; gap:var(--s2);}
-    .contents .read{justify-self:start;}
-    .contents .num{display:none;}
+    .contents a{grid-template-columns:32px 1fr; gap:var(--s3);}
     .stack-list .line{grid-template-columns:1fr; gap:var(--s1);}
     footer{padding:var(--s16) 0 var(--s8);}
   }
@@ -708,32 +702,11 @@
 
     <div class="row" id="writing" style="scroll-margin-top:var(--s8);">
       <div class="running"><b>Essays</b>Writing</div>
-      <div class="contents">
-        <a href="writing/how-i-build-software-now">
-          <div class="date">October 2026</div>
-          <div>
-            <div class="title">How I build software now</div>
-            <p class="dek">Thirteen years in, I type less code than I did as a junior and ship more than I ever have. How AI Light Factory and Three-Pass Review fit into one working day: I settle the decisions, agents draft, AI reads every line, and I merge.</p>
-          </div>
-          <div class="read">10 min read <span class="num">i</span></div>
-        </a>
-        <a href="writing/choosing-model-and-effort">
-          <div class="date">October 2026</div>
-          <div>
-            <div class="title">Choosing the model, and how hard it thinks</div>
-            <p class="dek">Every seat on my agent line gets two settings: which model, and how much it may think. The model sets the price; the thinking is almost free. Why the seats that judge stay on the frontier at high effort, procedure goes to cheaper models or none, and the line still lands near half the naive spend.</p>
-          </div>
-          <div class="read">7 min read <span class="num">ii</span></div>
-        </a>
-        <a href="writing/code-that-comes-with-proof">
-          <div class="date">December 2026</div>
-          <div>
-            <div class="title">The future of agentic coding is proof</div>
-            <p class="dek">Split a &#8369;100 bill three ways and a centavo disappears, and five careful tests won&rsquo;t notice. Rattle is Anthropic&rsquo;s research language where code has to prove it keeps its promises before it becomes a program. What that means when AI writes most code, in plain words, with what it can&rsquo;t do yet.</p>
-          </div>
-          <div class="read">8 min read <span class="num">iii</span></div>
-        </a>
-      </div>
+      <ol class="contents">
+        <li><a href="writing/how-i-build-software-now"><span class="num">i</span><span class="title">How I build software now</span></a></li>
+        <li><a href="writing/choosing-model-and-effort"><span class="num">ii</span><span class="title">Choosing the model, and how hard it thinks</span></a></li>
+        <li><a href="writing/code-that-comes-with-proof"><span class="num">iii</span><span class="title">The future of agentic coding is proof</span></a></li>
+      </ol>
     </div>
   </div>
 </section>
