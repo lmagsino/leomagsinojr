@@ -335,6 +335,15 @@
   table.spec td code{font-family:var(--mono); font-size:13.5px; background:var(--parchment); padding:1px 5px; border-radius:3px;}
   table.spec .dim{color:var(--ink-dim);}
 
+  /* ---------- CODE, as real text ---------- */
+  pre.code{
+    font-family:var(--mono); font-size:13px; line-height:1.65;
+    color:var(--ink); white-space:pre; overflow-x:auto;
+    /* Without this the font draws != as one sign, which a beginner cannot type. */
+    font-variant-ligatures:none;
+  }
+  pre.code .c{color:var(--accent-deep);}
+
   /* ---------- THE RESULTS: real text, so it reads the same on any screen ---------- */
   .bars-key{font-size:16px; line-height:1.4; max-width:var(--measure);}
   .bars-group{
@@ -405,6 +414,7 @@
     figure.plate svg.wide{display:none;}
     figure.plate svg.tall{display:block; min-width:0; max-width:330px; margin:0 auto;}
     table.spec td:first-child{white-space:normal;}
+    pre.code{font-size:11.5px;}
     ol.bars li{grid-template-columns:minmax(0, 1fr) auto; gap:var(--s2) var(--s3);}
     ol.bars .track{grid-column:1 / -1; grid-row:2;}
     ol.bars .val{gap:var(--s3);}
@@ -597,16 +607,43 @@
     </div>
 
     <div class="prose" style="margin-top:var(--s8)">
-      <p>None of them pays. <code>propose_refund</code> goes to the <strong>gate</strong>: about 30 lines of plain code that ask six questions, in order.</p>
-      <ol class="numbered tight">
-        <li>Is this the customer&rsquo;s own order?</li>
-        <li>Was it paid?</li>
-        <li>Is the amount no more than what is left to refund?</li>
-        <li>Is it inside the 30-day window, and a refundable item?</li>
-        <li>Is it &#8369;2,000 or less?</li>
-        <li>Is it the first refund on this order?</li>
-      </ol>
-      <p style="margin-top:var(--s6)">A &ldquo;no&rdquo; on 1 to 4 refuses the refund. A &ldquo;no&rdquo; on 5 or 6 sends it to a person.</p>
+      <p>None of them pays. <code>propose_refund</code> goes to the <strong>gate</strong>: about 30 lines of plain code that ask six questions, in order. Here it is, shortened.</p>
+    </div>
+
+    <figure class="plate" id="fig-gate">
+<pre class="code"><span class="c"># 1. Is this the customer's own order?</span>
+if order.customer != customer:
+    return no("order_not_found")
+
+<span class="c"># 2. Was it paid?</span>
+if order.payment_state != "paid":
+    return no("not_paid")
+
+<span class="c"># 3. Is the amount no more than what is left?</span>
+left = order.price - shop.refunded(order.id)
+if amount > left:
+    return no("more_than_left")
+
+<span class="c"># 4. Inside the 30 days, and refundable?</span>
+if order.delivered_days_ago > policy.window:
+    return no("outside_window")
+if order.category in policy.non_refundable:
+    return no("not_refundable")
+
+<span class="c"># 5. Is it &#8369;2,000 or less?</span>
+if amount > policy.auto_approve_limit:
+    return person("over_limit")
+
+<span class="c"># 6. Is it the first refund on this order?</span>
+if shop.refunded(order.id) > 0:
+    return person("earlier_refund")
+
+return approve()</pre>
+      <figcaption>The gate from my demo, in Python. Names are shortened to fit a phone, and the six questions are added as comments. The customer comes from the sign-in, never from the chat or the AI.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>A &ldquo;no&rdquo; on 1 to 4 refuses the refund. A &ldquo;no&rdquo; on 5 or 6 sends it to a person.</p>
       <p><strong>This is a small demo, not a production system.</strong> The shop, the payment gateway and the money are all fake. I built it with an AI coding agent, like <a href="/writing/what-is-my-job">most of my code now</a>.</p>
     </div>
   </div>
