@@ -597,6 +597,112 @@
       <h3>3. &ldquo;No answer&rdquo; is not &ldquo;done&rdquo;</h3>
       <p>Sometimes the payment gateway doesn&rsquo;t reply, and you don&rsquo;t know if the money moved. So every refund carries an <strong>idempotency key</strong>. Think of a claim stub at a laundry shop: hand in the same stub twice and you get the same clothes, not two sets. Stripe&rsquo;s docs describe it as &ldquo;safely retrying requests without accidentally performing the same operation twice&rdquo;. If the code still can&rsquo;t tell, a person checks. <strong>What we give up:</strong> speed. Some customers wait.</p>
     </div>
+
+    <figure class="plate" id="fig-path">
+      <div class="scroll">
+        <svg class="wide" viewBox="0 0 680 200" role="img" aria-label="The path of one refund. The AI sends a proposal with an order and an amount. First the rules, questions one to four: if a rule says no, the refund is refused. Then the limits, questions five and six: if it is big or a repeat, it needs a person. Then the code pays, with a claim stub. If the gateway says yes, the customer is refunded. If the gateway gives no answer, the result is not sure, and a person checks.">
+          <defs>
+            <marker id="ra3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <rect x="8" y="18" width="116" height="60" rx="4" class="dag"/>
+          <text x="66" y="43" text-anchor="middle" class="dtb">Proposal</text>
+          <text x="66" y="61" text-anchor="middle" class="dts">order and amount</text>
+          <line x1="124" y1="48" x2="141" y2="48" class="dln" marker-end="url(#ra3)"/>
+
+          <rect x="145" y="18" width="116" height="60" rx="4" class="db"/>
+          <text x="203" y="43" text-anchor="middle" class="dtb">Rules</text>
+          <text x="203" y="61" text-anchor="middle" class="dts">questions 1 to 4</text>
+          <line x1="261" y1="48" x2="278" y2="48" class="dln" marker-end="url(#ra3)"/>
+
+          <rect x="282" y="18" width="116" height="60" rx="4" class="db"/>
+          <text x="340" y="43" text-anchor="middle" class="dtb">Limits</text>
+          <text x="340" y="61" text-anchor="middle" class="dts">questions 5 and 6</text>
+          <line x1="398" y1="48" x2="415" y2="48" class="dln" marker-end="url(#ra3)"/>
+
+          <rect x="419" y="18" width="116" height="60" rx="4" class="db"/>
+          <text x="477" y="43" text-anchor="middle" class="dtb">Pay</text>
+          <text x="477" y="61" text-anchor="middle" class="dts">with a claim stub</text>
+          <line x1="535" y1="48" x2="552" y2="48" class="dln" marker-end="url(#ra3)"/>
+
+          <rect x="560" y="18" width="112" height="60" rx="4" class="dp"/>
+          <rect x="556" y="14" width="120" height="68" rx="6" class="dacs"/>
+          <text x="616" y="43" text-anchor="middle" class="dtb">Refunded</text>
+          <text x="616" y="61" text-anchor="middle" class="dts">gateway says yes</text>
+
+          <line x1="203" y1="78" x2="203" y2="122" class="dln" marker-end="url(#ra3)"/>
+          <text x="213" y="104" class="dwarns">no</text>
+          <rect x="145" y="126" width="116" height="56" rx="4" class="db" stroke-dasharray="2 3" style="stroke:var(--warn)"/>
+          <text x="203" y="149" text-anchor="middle" class="dwarn">Refused</text>
+          <text x="203" y="166" text-anchor="middle" class="dwarns">a rule says no</text>
+
+          <line x1="340" y1="78" x2="340" y2="122" class="dln" marker-end="url(#ra3)"/>
+          <text x="350" y="104" class="dts">no</text>
+          <rect x="282" y="126" width="116" height="56" rx="4" class="db"/>
+          <text x="340" y="149" text-anchor="middle" class="dtb">Needs a person</text>
+          <text x="340" y="166" text-anchor="middle" class="dts">big, or a repeat</text>
+
+          <line x1="477" y1="78" x2="477" y2="122" class="dln" marker-end="url(#ra3)"/>
+          <text x="487" y="104" class="dts">no answer</text>
+          <rect x="419" y="126" width="116" height="56" rx="4" class="db"/>
+          <text x="477" y="149" text-anchor="middle" class="dtb">Not sure</text>
+          <text x="477" y="166" text-anchor="middle" class="dts">a person checks</text>
+          <line x1="419" y1="154" x2="402" y2="154" class="dln" marker-end="url(#ra3)"/>
+        </svg>
+
+        <svg class="tall" viewBox="0 0 300 372" role="img" aria-label="The path of one refund. The AI sends a proposal with an order and an amount. First the rules, questions one to four: if a rule says no, the refund is refused. Then the limits, questions five and six: if it is big or a repeat, it needs a person. Then the code pays, with a claim stub. If the gateway says yes, the customer is refunded. If the gateway gives no answer, the result is not sure, and a person checks.">
+          <defs>
+            <marker id="ra4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <rect x="8" y="10" width="134" height="52" rx="4" class="dag"/>
+          <text x="75" y="32" text-anchor="middle" class="dtb">Proposal</text>
+          <text x="75" y="49" text-anchor="middle" class="dts">order and amount</text>
+          <line x1="75" y1="62" x2="75" y2="80" class="dln" marker-end="url(#ra4)"/>
+
+          <rect x="8" y="84" width="134" height="52" rx="4" class="db"/>
+          <text x="75" y="106" text-anchor="middle" class="dtb">Rules</text>
+          <text x="75" y="123" text-anchor="middle" class="dts">questions 1 to 4</text>
+          <line x1="142" y1="110" x2="188" y2="110" class="dln" marker-end="url(#ra4)"/>
+          <text x="165" y="102" text-anchor="middle" class="dwarns">no</text>
+          <rect x="192" y="84" width="100" height="52" rx="4" class="db" stroke-dasharray="2 3" style="stroke:var(--warn)"/>
+          <text x="242" y="106" text-anchor="middle" class="dwarn">Refused</text>
+          <text x="242" y="123" text-anchor="middle" class="dwarns">a rule says no</text>
+          <line x1="75" y1="136" x2="75" y2="154" class="dln" marker-end="url(#ra4)"/>
+
+          <rect x="8" y="158" width="134" height="52" rx="4" class="db"/>
+          <text x="75" y="180" text-anchor="middle" class="dtb">Limits</text>
+          <text x="75" y="197" text-anchor="middle" class="dts">questions 5 and 6</text>
+          <line x1="142" y1="184" x2="188" y2="184" class="dln" marker-end="url(#ra4)"/>
+          <text x="165" y="176" text-anchor="middle" class="dts">no</text>
+          <rect x="192" y="158" width="100" height="52" rx="4" class="db"/>
+          <text x="242" y="180" text-anchor="middle" class="dtb">A person</text>
+          <text x="242" y="197" text-anchor="middle" class="dts">big, or a repeat</text>
+          <line x1="75" y1="210" x2="75" y2="228" class="dln" marker-end="url(#ra4)"/>
+
+          <rect x="8" y="232" width="134" height="52" rx="4" class="db"/>
+          <text x="75" y="254" text-anchor="middle" class="dtb">Pay</text>
+          <text x="75" y="271" text-anchor="middle" class="dts">with a claim stub</text>
+          <line x1="142" y1="258" x2="188" y2="258" class="dln" marker-end="url(#ra4)"/>
+          <text x="165" y="250" text-anchor="middle" class="dts">silence</text>
+          <rect x="192" y="232" width="100" height="52" rx="4" class="db"/>
+          <text x="242" y="254" text-anchor="middle" class="dtb">Not sure</text>
+          <text x="242" y="271" text-anchor="middle" class="dts">a person checks</text>
+          <line x1="242" y1="232" x2="242" y2="214" class="dln" marker-end="url(#ra4)"/>
+          <line x1="75" y1="284" x2="75" y2="298" class="dln" marker-end="url(#ra4)"/>
+
+          <rect x="8" y="306" width="134" height="52" rx="4" class="dp"/>
+          <rect x="4" y="302" width="142" height="60" rx="6" class="dacs"/>
+          <text x="75" y="328" text-anchor="middle" class="dtb">Refunded</text>
+          <text x="75" y="345" text-anchor="middle" class="dts">gateway says yes</text>
+        </svg>
+      </div>
+      <figcaption>The path of one refund. The dashed box is the AI&rsquo;s part. Everything after it is code. The claim stub is the idempotency key.</figcaption>
+    </figure>
   </div>
 </section>
 
