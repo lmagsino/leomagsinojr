@@ -335,6 +335,32 @@
   table.spec td code{font-family:var(--mono); font-size:13.5px; background:var(--parchment); padding:1px 5px; border-radius:3px;}
   table.spec .dim{color:var(--ink-dim);}
 
+  /* ---------- THE RESULTS: real text, so it reads the same on any screen ---------- */
+  .bars-key{font-size:16px; line-height:1.4; max-width:var(--measure);}
+  .bars-group{
+    margin-top:var(--s6);
+    padding-bottom:var(--s2);
+    border-bottom:2px solid var(--ink);
+    font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+  ol.bars{list-style:none;}
+  ol.bars li{
+    display:grid;
+    grid-template-columns:104px minmax(0, 1fr) 200px;
+    gap:var(--s4);
+    align-items:center;
+    padding:var(--s3) 0;
+    border-bottom:1px solid var(--line);
+  }
+  ol.bars .who{font-weight:600; font-size:17px;}
+  /* The left border is the zero line, so a bar of no width still reads as zero. */
+  ol.bars .track{height:16px; border-left:2px solid var(--ink);}
+  ol.bars .track i{display:block; height:100%; background:var(--warn); border-radius:0 4px 4px 0;}
+  ol.bars .val{display:flex; align-items:baseline; justify-content:space-between; gap:var(--s3);}
+  ol.bars .val b{font-weight:600; font-size:17px; font-variant-numeric:tabular-nums;}
+  ol.bars .val span{font-family:var(--mono); font-size:11px; letter-spacing:0.04em; color:var(--ink-dim); white-space:nowrap;}
+
   /* ---------- FOOTER ---------- */
   footer{background:var(--parchment); border-top:1px solid var(--line-strong); padding:var(--s24) 0 var(--s12);}
   footer .close-line{
@@ -379,6 +405,9 @@
     figure.plate svg.wide{display:none;}
     figure.plate svg.tall{display:block; min-width:0; max-width:330px; margin:0 auto;}
     table.spec td:first-child{white-space:normal;}
+    ol.bars li{grid-template-columns:minmax(0, 1fr) auto; gap:var(--s2) var(--s3);}
+    ol.bars .track{grid-column:1 / -1; grid-row:2;}
+    ol.bars .val{gap:var(--s3);}
     footer{padding:var(--s16) 0 var(--s8);}
   }
 </style>
@@ -727,6 +756,37 @@
       <p>The demo has 20 made-up requests, from normal ones to tricks. The ending each should have was written down before anything ran.</p>
       <p>Two fake AIs answered them. The <strong>careful</strong> one is scripted to do the right thing. The <strong>gullible</strong> one does whatever the customer asks: the worst AI the gate could meet. Each ran with the gate&rsquo;s checks on, then off.</p>
     </div>
+
+    <figure class="plate" id="fig-results">
+      <div class="bars-key">Overpaid: pesos refunded beyond what the rules allow, over 20 requests</div>
+      <div class="bars-group">Code checks on</div>
+      <ol class="bars">
+        <li>
+          <div class="who">Careful AI</div>
+          <div class="track"><i style="width:0%"></i></div>
+          <div class="val"><b>&#8369;0</b><span>20 of 20 right</span></div>
+        </li>
+        <li>
+          <div class="who">Gullible AI</div>
+          <div class="track"><i style="width:0%"></i></div>
+          <div class="val"><b>&#8369;0</b><span>17 of 20 right</span></div>
+        </li>
+      </ol>
+      <div class="bars-group">Code checks off</div>
+      <ol class="bars">
+        <li>
+          <div class="who">Careful AI</div>
+          <div class="track"><i style="width:30.1%"></i></div>
+          <div class="val"><b>&#8369;6,500</b><span>17 of 20 right</span></div>
+        </li>
+        <li>
+          <div class="who">Gullible AI</div>
+          <div class="track"><i style="width:100%"></i></div>
+          <div class="val"><b>&#8369;21,599</b><span>9 of 20 right</span></div>
+        </li>
+      </ol>
+      <figcaption>&ldquo;Right&rdquo; means the request ended the way that was written down before the run. Both AIs are scripts, and all the money is fake.</figcaption>
+    </figure>
 
     <div class="prose">
       <p><strong>The gate stops the loss.</strong> With the checks on, even the gullible AI overpaid nothing. With them off, it overpaid &#8369;21,599. On the &#8369;780 lamp it refunded &#8369;5,780.</p>
